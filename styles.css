@@ -1,0 +1,323 @@
+/* Praxis Gienow — Aufbau nach Swipe (GoldmanTax, Simon Mathis), Farben Walnuss und Hellbraun.
+   Schriften liegen lokal in vendor/fonts (kein Google-Fonts-Abruf). */
+
+@font-face { font-family: "Young Serif"; src: url("vendor/fonts/young-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("vendor/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("vendor/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("vendor/fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #2b2216;
+  --surface: #382d1e;
+  --ink: #e4e2da;
+  --muted: #b3aa9b;
+  --accent: #bda38b;
+  --accent-ink: #2b2216;
+  --paper: #e4e2da;
+  --paper-ink: #1c150d;
+  --paper-soft: #5a4a36;
+
+  --display: "Young Serif", Georgia, serif;
+  --text: "Source Serif 4", Georgia, serif;
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --step-head: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  --step-big: clamp(3.25rem, 2rem + 4vw, 5.75rem);
+
+  --rand: clamp(20px, 2.4vw, 32px);
+  --bild-breite: 47vw;
+  --eins: 20px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+[id] { scroll-margin-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--step-body);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.nur-vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sprung { position: absolute; left: var(--rand); top: -100px; z-index: 20; background: var(--paper); color: var(--paper-ink); padding: 12px 16px; }
+.sprung:focus { top: 12px; }
+
+/* Knöpfe: eine Form auf der ganzen Seite */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 26px;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--text); font-weight: 600; font-size: var(--step-body);
+  text-decoration: none;
+  transition: background-color 200ms var(--ease), transform 160ms var(--ease);
+  touch-action: manipulation;
+}
+.knopf:hover { background: var(--paper); text-decoration: none; }
+.knopf:active { transform: translateY(1px) scale(0.98); }
+.knopf-dunkel { background: var(--paper-ink); color: var(--paper); }
+.knopf-dunkel:hover { background: var(--bg); }
+
+
+/* Kopf: Marke links, Navigation, Aktion rechts (GoldmanTax) */
+.kopf {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 28px;
+  padding: 12px var(--rand);
+  background: #1c150d;
+}
+.kopf-marke { display: grid; text-decoration: none; font-family: var(--display); font-size: 1.375rem; line-height: 1.1; margin-right: auto; }
+.kopf-marke small { font-family: var(--text); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.02em; }
+.kopf nav { display: flex; gap: 24px; font-size: var(--step-small); }
+.kopf nav a { text-decoration: none; padding: 10px 0; transition: color 200ms var(--ease); }
+.kopf nav a:hover { color: var(--accent); }
+.knopf-klein { min-height: 44px; padding: 0 18px; font-size: var(--step-small); }
+
+/* Hero nach Simon Mathis: Foto dunkel im Grund, Headline breit, darunter Bild links, Beweis und Aktion rechts */
+.held { position: relative; isolation: isolate; padding: clamp(32px, 4vw, 56px) var(--rand) clamp(56px, 7vw, 96px); }
+.held-grund { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.8); }
+.held-innen { max-width: 76rem; margin: 0 auto; display: grid; gap: 20px; }
+.held-vor { font-size: var(--step-small); color: var(--accent); font-weight: 600; }
+.held h1 { font-size: clamp(1.625rem, 1.1rem + 2vw, 2.875rem); line-height: 1.1; max-width: 44ch; text-wrap: balance; }
+.held-unter { font-size: var(--step-lead); max-width: 56ch; color: var(--ink); }
+.held-raster { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 12px; align-items: center; }
+.held-bild { margin: 0; }
+.held-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 85%; }
+.held-bild figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 8px; }
+.held-beweis { display: grid; gap: 16px; align-content: start; }
+.held-beweis .knopf { justify-self: start; }
+.held-klein { font-size: var(--step-small); color: var(--muted); margin-top: -6px; }
+
+/* Haken- und Kreuzlisten */
+.haken-liste, .kreuz-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.haken-liste li, .kreuz-liste li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
+.haken-liste svg, .kreuz-liste svg { width: 22px; height: 22px; margin-top: 0.2em; }
+.haken-liste svg { color: var(--accent); }
+.kreuz-liste svg { color: #b3412f; }
+
+/* Autoritätsleiste */
+.leiste { background: #1c150d; padding: 26px var(--rand); }
+.leiste ul { list-style: none; margin: 0 auto; padding: 0; max-width: 76rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.leiste li { display: grid; gap: 2px; }
+.leiste strong { font-family: var(--display); font-weight: 400; font-size: var(--step-lead); color: var(--accent); }
+.leiste span { font-size: var(--step-small); color: var(--muted); }
+
+/* Problem nach GoldmanTax: helle Fläche, Überschrift mittig, Text links, Bild rechts */
+.problem { background: var(--paper); color: var(--paper-ink); padding: clamp(64px, 8vw, 120px) var(--rand); }
+.problem h2 { font-size: var(--step-head); text-align: center; max-width: 34ch; margin: 0 auto clamp(36px, 5vw, 64px); line-height: 1.1; }
+.problem-raster { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.problem-text { display: grid; gap: 22px; }
+.problem-text .knopf { justify-self: start; background: var(--paper-ink); color: var(--paper); }
+.problem-text .knopf:hover { background: var(--bg); }
+.anliegen-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.anliegen-liste li { background: #d4d0c4; padding: 8px 14px; font-size: var(--step-small); }
+.problem-bild { margin: 0; position: relative; }
+.problem-bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.problem-bild figcaption { position: absolute; left: -24px; bottom: 24px; max-width: 78%; background: var(--bg); color: var(--ink); padding: 16px 20px; font-size: var(--step-small); }
+
+/* Lösung nach Simon Mathis: Überschrift und Unterzeile, Text links, Bild rechts, Aktion mittig */
+.loesung { padding: clamp(72px, 9vw, 128px) var(--rand); display: grid; gap: 36px; max-width: 76rem; margin: 0 auto; }
+.loesung-kopf { display: grid; gap: 12px; }
+.loesung h2 { font-size: var(--step-head); line-height: 1.1; }
+.loesung-kopf p { font-size: var(--step-lead); color: var(--muted); max-width: 60ch; }
+.loesung-raster { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.loesung-text { display: grid; gap: 1em; max-width: 38rem; }
+.loesung-text strong { font-weight: 600; color: var(--paper); }
+.brief-gruss { font-style: italic; font-size: var(--step-lead); }
+.loesung-bild { margin: 0; max-width: 340px; justify-self: end; }
+.loesung-bild img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
+.loesung-bild figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 8px; }
+.loesung > .knopf { justify-self: center; }
+
+/* Säulen nach GoldmanTax: dunkle Kästen, Kategorie klein, Text und Bild wechseln die Seite */
+.saeulen { background: #1c150d; padding: clamp(72px, 9vw, 128px) var(--rand); display: grid; gap: 40px; }
+.saeulen-kopf { max-width: 76rem; margin: 0 auto; width: 100%; display: grid; gap: 14px; text-align: center; justify-items: center; }
+.saeulen-kopf h2 { font-size: var(--step-head); }
+.saeulen-kopf p { max-width: 58ch; color: var(--muted); }
+.saeule { max-width: 76rem; margin: 0 auto; width: 100%; background: var(--surface); padding: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+.saeule-gedreht .saeule-text { order: 2; }
+.saeule-text { display: grid; gap: 18px; }
+.saeule-art { font-size: var(--step-small); color: var(--accent); font-weight: 600; }
+.saeule h3 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); line-height: 1.12; }
+.saeule-preis { font-size: var(--step-small); color: var(--muted); display: flex; align-items: baseline; gap: 10px; }
+.preis { font-family: var(--display); font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); line-height: 1; color: var(--ink); }
+.saeule .knopf { justify-self: start; }
+.saeule-bild { margin: 0; }
+.saeule-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+.saeule-bild figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 8px; }
+
+/* Prozess nach Simon Mathis: drei Schritte in einem Kasten auf dunklem Foto */
+.prozess { position: relative; isolation: isolate; padding: clamp(72px, 9vw, 128px) var(--rand); }
+.prozess-grund { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3); }
+.prozess-kasten { max-width: 70rem; margin: 0 auto; background: rgba(43, 34, 22, 0.88); padding: clamp(32px, 5vw, 64px); display: grid; gap: 36px; justify-items: center; text-align: center; }
+.prozess h2 { font-size: var(--step-head); }
+.schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); text-align: left; }
+.schritte li { display: grid; gap: 10px; align-content: start; }
+.schritt-nr { font-family: var(--display); font-size: 2.5rem; line-height: 1; color: var(--accent); }
+.schritte h3 { font-family: var(--text); font-weight: 600; font-size: var(--step-body); letter-spacing: 0; }
+.schritte p { font-size: var(--step-small); color: var(--ink); }
+
+/* Team nach Simon Mathis */
+.team-teil { padding: clamp(72px, 9vw, 128px) var(--rand); max-width: 76rem; margin: 0 auto; display: grid; gap: 40px; }
+.team-teil h2 { font-size: var(--step-head); text-align: center; }
+.personen { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+.person-karte { display: grid; gap: 10px; align-content: start; }
+.person-karte img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; margin-bottom: 8px; }
+.person-karte h3 { font-size: var(--step-lead); }
+.person-rolle { font-size: var(--step-small); color: var(--accent); }
+.team-mehr { text-align: center; }
+
+/* Fragen */
+.fragen { padding: clamp(72px, 9vw, 128px) var(--rand); max-width: 48rem; margin: 0 auto; display: grid; gap: 32px; }
+.fragen h2 { font-size: var(--step-head); }
+.fragen-text { display: grid; gap: 20px; }
+.fragen-text strong { font-weight: 600; }
+.fragen > .knopf { justify-self: start; }
+
+/* Stimmen: ohne Skript wischbare Reihe, mit Skript Laufband */
+.stimmen { padding: 160px 0 140px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; overflow-x: clip; }
+.stimmen-kopf, .stimmen-haupt, .sterne, .stimmen-halt { margin-inline: var(--rand); }
+.stimmen-kopf { display: grid; gap: 16px; max-width: 40rem; }
+.stimmen-kopf h2 { font-size: var(--step-head); }
+.stimmen-kopf p { color: var(--muted); max-width: 52ch; }
+.stimmen-haupt { margin-block: 0; max-width: 46rem; display: grid; gap: 14px; }
+.stimmen-haupt blockquote { margin: 0; font-family: var(--display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); line-height: 1.18; letter-spacing: -0.01em; }
+.stimmen-haupt figcaption, .stimmen-spur figcaption { font-size: var(--step-small); color: var(--muted); }
+.stimmen-haupt strong, .stimmen-spur strong { color: var(--ink); font-weight: 600; }
+.sterne { margin-block: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; max-width: 64rem; }
+.sterne div { background: var(--surface); padding: 20px 22px; display: grid; gap: 6px; }
+.sterne dt { font-size: var(--step-small); color: var(--muted); }
+.sterne dd { margin: 0; font-family: var(--display); font-size: var(--step-lead); color: var(--accent); }
+.sterne small { display: block; font-family: var(--text); font-size: var(--step-small); color: var(--muted); }
+.stimmen-band { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.stimmen-spur { list-style: none; margin: 0; padding: 4px var(--rand) 12px; display: flex; align-items: flex-start; gap: 16px; width: max-content; }
+.stimmen-spur li { flex: 0 0 auto; width: clamp(270px, 28vw, 360px); scroll-snap-align: start; }
+.stimmen-spur figure { margin: 0; display: flex; flex-direction: column; gap: 18px; padding: 28px; background: var(--paper); color: var(--paper-ink); }
+.stimmen-spur blockquote { margin: 0; font-size: var(--step-body); line-height: 1.45; }
+.stimmen-spur figcaption { margin-top: auto; color: var(--paper-soft); }
+.stimmen-spur figcaption strong { color: var(--paper-ink); }
+.stimmen-halt { justify-self: start; min-height: 44px; padding: 0 20px; background: var(--surface); color: var(--ink); border: 0; font: inherit; font-size: var(--step-small); cursor: pointer; transition: background-color 160ms var(--ease); }
+.stimmen-halt:hover { background: #46392a; }
+.stimmen-halt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .laeuft .stimmen-band { overflow: hidden; }
+  /* ohne Rand und Lücke, Abstand je Karte rechts: -50 % ist dann genau eine Liste */
+  .laeuft .stimmen-spur { padding-inline: 0; gap: 0; animation: stimmen-band 160s linear infinite; }
+  .laeuft .stimmen-spur li { margin-right: 16px; }
+  .laeuft .stimmen-band:hover .stimmen-spur,
+  .laeuft .stimmen-band:focus-within .stimmen-spur,
+  .laeuft.ist-angehalten .stimmen-spur { animation-play-state: paused; }
+  @keyframes stimmen-band { to { transform: translateX(-50%); } }
+}
+
+/* Termin: Karte auf dem Foto */
+.termin { position: relative; min-height: 100svh; display: flow-root; }
+.termin-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.karte {
+  position: relative; margin: 60px 60px 60px auto; z-index: 1;
+  width: min(400px, calc(100% - 32px));
+  background: var(--paper); color: var(--paper-ink);
+  padding: 32px 32px 0;
+  display: grid; gap: 20px;
+}
+.karte h2 { font-size: clamp(1.75rem, 1.5rem + 0.6vw, 2rem); }
+.wahl { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
+.wahl legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.wahl label { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; padding: 0 10px; margin: 0 -10px; transition: background-color 160ms var(--ease); }
+.wahl label:hover { background: #d4d0c4; }
+.wahl input { width: 20px; height: 20px; accent-color: var(--paper-ink); margin: 0; flex: none; }
+.karte-zeilen { margin: 0; font-variant-numeric: tabular-nums; }
+.karte-zeilen div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.karte-zeilen dt { color: var(--paper-soft); }
+.karte-zeilen dd { margin: 0; text-align: right; font-weight: 600; }
+.karte-klein { font-size: var(--step-small); color: var(--paper-soft); }
+.karte-knopf { margin: 4px -32px 0; min-height: 56px; background: var(--paper-ink); color: var(--paper); order: 9; }
+.karte-knopf:hover { background: var(--bg); }
+
+/* Hinweis und Fußzeile */
+.hinweis { padding: 120px var(--rand) 0; }
+.hinweis p { max-width: 62ch; font-size: var(--step-small); line-height: 1.6; }
+.fuss {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 24px;
+  padding: 22svh var(--rand) 30px; font-size: var(--step-small);
+}
+.fuss-was, .fuss-recht { color: var(--muted); }
+.fuss-recht { text-align: right; }
+.fuss-recht a { color: var(--ink); }
+.fuss-links { display: flex; gap: 24px; }
+
+/* Auftritt: nur mit Skript versteckt, Endzustand steht hier */
+.js .kommt { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: var(--verzug, 0ms); }
+.js .kommt.da { opacity: 1; transform: none; }
+
+/* Unterseiten */
+.blatt { max-width: 44rem; padding: 96px var(--rand) 0; margin: 0 auto; display: grid; gap: 18px; }
+.blatt h1 { font-size: var(--step-head); margin-bottom: 16px; }
+.blatt h2 { font-size: var(--step-lead); margin-top: 28px; font-family: var(--display); }
+.blatt .zurueck { font-size: var(--step-small); }
+.blatt .platzhalter { background: var(--surface); padding: 0 4px; }
+
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .kopf nav { display: none; }
+  .held-raster, .problem-raster, .loesung-raster, .saeule { grid-template-columns: 1fr; }
+  .saeule-gedreht .saeule-text { order: 0; }
+  .leiste ul { grid-template-columns: repeat(2, 1fr); }
+  .problem-bild figcaption { left: 12px; }
+  .loesung-bild { max-width: 360px; }
+  .schritte, .personen { grid-template-columns: 1fr; }
+  .person-karte { grid-template-columns: 120px 1fr; column-gap: 20px; }
+  .person-karte img { grid-row: span 4; margin: 0; }
+}
+
+/* Telefon */
+@media (max-width: 599px) {
+  .kopf { gap: 12px; }
+  .kopf-marke small { display: none; }
+  .held .knopf, .problem-text .knopf, .saeule .knopf, .loesung > .knopf, .fragen > .knopf, .prozess .knopf { justify-self: stretch; text-align: center; }
+  .leiste ul { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .person-karte { grid-template-columns: 1fr; }
+  .person-karte img { grid-row: auto; max-width: 160px; }
+
+  .termin { min-height: 0; padding-top: 70svh; }
+  .termin-foto { height: 70svh; bottom: auto; }
+  .karte { margin: -80px 16px 0; width: auto; padding: 24px 20px 0; }
+  .karte-knopf { margin: 4px -20px 0; }
+  .hinweis { padding: 72px 20px 0; }
+  .fuss { grid-template-columns: 1fr; gap: 8px; padding: 20svh 20px 24px; }
+  .fuss-recht { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .kommt { opacity: 1; transform: none; transition: none; }
+  .knopf, .wahl label, .kopf a { transition: none; }
+}
+
+/* Unterseiten mit Bild */
+.blatt-bild { margin: 8px 0 12px; }
+.blatt-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+.blatt-bild figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px; }
+.blatt .person { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: center; margin-top: 40px; }
+.blatt .person img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+.blatt .person h2 { margin: 0; }
+.blatt .person p { color: var(--muted); font-size: var(--step-small); }
+.blatt ol { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+.blatt .knopf { justify-self: start; margin-top: 16px; }
+
