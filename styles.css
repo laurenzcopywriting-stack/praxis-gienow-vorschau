@@ -97,7 +97,7 @@ a:hover { text-decoration-thickness: 2px; }
 .held-unter { font-size: var(--step-lead); max-width: 56ch; color: var(--ink); }
 .held-raster { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 12px; align-items: center; }
 .held-bild { margin: 0; }
-.held-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 85%; }
+.held-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; }
 .held-bild figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 8px; }
 .held-beweis { display: grid; gap: 16px; align-content: start; }
 .held-beweis .knopf { justify-self: start; }
