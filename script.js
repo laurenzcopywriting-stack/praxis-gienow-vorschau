@@ -33,7 +33,7 @@
 
   // 2. Auftritte: Teile jedes Abschnitts nacheinander, einmal.
   if (!ruhig && "IntersectionObserver" in window) {
-    var gruppen = document.querySelectorAll(".held-innen, .problem-text, .loesung-kopf, .loesung-text, .saeulen-kopf, .saeule-text, .prozess-kasten, .personen, .fragen, .stimmen, .karte, .hinweis");
+    var gruppen = document.querySelectorAll(".held-innen, .problem-text, .loesung-kopf, .usp-raster, .saeulen-kopf, .saeule-text, .prozess-kasten, .personen, .fragen, .stimmen, .karte, .hinweis");
     gruppen.forEach(function (g) {
       var teile = g.matches(".fragen") ? g.querySelectorAll("h2, .fragen-text > details") : g.children;
       Array.prototype.forEach.call(teile, function (t, i) {
