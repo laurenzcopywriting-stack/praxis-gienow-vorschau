@@ -35,7 +35,7 @@
   if (!ruhig && "IntersectionObserver" in window) {
     var gruppen = document.querySelectorAll(".held-innen, .problem-text, .loesung-kopf, .loesung-text, .saeulen-kopf, .saeule-text, .prozess-kasten, .personen, .fragen, .stimmen, .karte, .hinweis");
     gruppen.forEach(function (g) {
-      var teile = g.matches(".fragen") ? g.querySelectorAll("h2, .fragen-text > p") : g.children;
+      var teile = g.matches(".fragen") ? g.querySelectorAll("h2, .fragen-text > details") : g.children;
       Array.prototype.forEach.call(teile, function (t, i) {
         if (t.classList.contains("nur-vorleser")) return;
         t.classList.add("kommt");

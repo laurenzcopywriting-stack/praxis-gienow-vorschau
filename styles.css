@@ -185,8 +185,15 @@ a:hover { text-decoration-thickness: 2px; }
 /* Fragen */
 .fragen { padding: clamp(72px, 9vw, 128px) var(--rand); max-width: 48rem; margin: 0 auto; display: grid; gap: 32px; }
 .fragen h2 { font-size: var(--step-head); }
-.fragen-text { display: grid; gap: 20px; }
-.fragen-text strong { font-weight: 600; }
+.fragen-text { display: grid; gap: 8px; }
+.frage { background: color-mix(in srgb, var(--ink, #fff) 5%, transparent); border-radius: 10px; }
+.frage summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; font-weight: 600; border-radius: 10px; touch-action: manipulation; }
+.frage summary::-webkit-details-marker { display: none; }
+.frage summary::after { content: "+"; flex: none; font-size: 1.4em; line-height: 1; color: var(--accent); transition: transform 0.2s ease; }
+.frage[open] summary::after { transform: rotate(45deg); }
+.frage summary:hover { background: color-mix(in srgb, var(--ink, #fff) 6%, transparent); }
+.frage > p { padding: 0 20px 20px; }
+@media (prefers-reduced-motion: reduce) { .frage summary::after { transition: none; } }
 .fragen > .knopf { justify-self: start; }
 
 /* Stimmen: ohne Skript wischbare Reihe, mit Skript Laufband */
