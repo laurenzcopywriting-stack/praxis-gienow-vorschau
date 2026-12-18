@@ -2,18 +2,16 @@
 (function () {
   "use strict";
 
-  // Cal.com-Konto der Praxis (Gertie, 18.12.2026): cal.com/praxis-gienow.
-  // Bisher gibt es nur die Standardtermine 15min und 30min. Ereignis leer = Profilseite mit allen Terminen.
-  // Sobald die Termine angelegt sind, hier die Kurznamen eintragen (Vorschlag: erstanamnese, buschblueten, folgekonsultation, akut).
+  // Cal.com-Konto der Praxis (Gertie, 18.12.2026): cal.com/praxis-gienow, Termine am 18.12.2026 angelegt.
   var CAL_BASIS = "https://cal.com/praxis-gienow/";
 
   // Preise nach Einheiten (Peter, 03.12.2026): 1 Einheit = 150 €
   var ANLIEGEN = {
-    vorgespraech: { mit: "Peter oder Gertie", umfang: "15 Min. Vorgespräch", preis: "kostenlos", ereignis: "15min", knopf: "Vorgespräch buchen" },
-    anamnese: { mit: "Peter Gienow", umfang: "1 Einheit", preis: "150 €", ereignis: "", knopf: "Ersttermin bei Peter buchen" },
-    blueten: { mit: "Gertie Gienow", umfang: "1 Einheit", preis: "150 €", ereignis: "", knopf: "Ersttermin bei Gertie buchen" },
-    folge: { mit: "Peter oder Gertie", umfang: "½ Einheit", preis: "75 €", ereignis: "", knopf: "Folgekonsultation buchen" },
-    akut: { mit: "Peter oder Gertie", umfang: "¼ Einheit", preis: "37,50 €", ereignis: "", knopf: "Akutbehandlung buchen" }
+    vorgespraech: { mit: "Peter oder Gertie", umfang: "10 Min. Vorgespräch", preis: "kostenlos", ereignis: "vorgespraech", knopf: "Vorgespräch buchen" },
+    anamnese: { mit: "Peter Gienow", umfang: "1 Einheit", preis: "150 €", ereignis: "erstanamnese", knopf: "Ersttermin bei Peter buchen" },
+    blueten: { mit: "Gertie Gienow", umfang: "1 Einheit", preis: "150 €", ereignis: "buschblueten", knopf: "Ersttermin bei Gertie buchen" },
+    folge: { mit: "Peter oder Gertie", umfang: "½ Einheit", preis: "75 €", ereignis: "folgekonsultation", knopf: "Folgekonsultation buchen" },
+    akut: { mit: "Peter oder Gertie", umfang: "¼ Einheit", preis: "37,50 €", ereignis: "akut", knopf: "Akutbehandlung buchen" }
   };
 
   document.documentElement.classList.add("js");
